@@ -23,7 +23,7 @@
       {{ partial "comments-bsky.html" . }}
       {{ end }}
       {{ if .Site.Params.Gitment }}{{ partial "gitment.html" . }}
-      {{ else if .Site.DisqusShortname }}{{ template "_internal/disqus.html" . }}
+      {{ else if .Site.Config.Services.Disqus.Shortname }}{{ template "_internal/disqus.html" . }}
       {{ else }}{{ end }}
     {{ end }}
   </section>

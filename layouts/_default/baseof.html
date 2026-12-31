@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ .Site.LanguageCode }}">
+<html lang="{{ .Site.Language.Locale }}">
 <head>
 
   <meta charset="utf-8" />
@@ -28,7 +28,7 @@
       {{ if and (eq .Type "post") (eq .Kind "page") }}
         {{ if .Params.bsky}}
   <a role="button" aria-label="Go to comments" title="Go to comments" class="to-comment" href="#comments-bsky"><span class="{{ $commentIcon }}" aria-hidden="true"></span></a>
-        {{ else if .Site.DisqusShortname }}
+        {{ else if .Site.Config.Services.Disqus.Shortname }}
 	<a role="button" aria-label="Go to comments" title="Go to comments" class="to-comment" href="#disqus_thread"><span class="{{ $commentIcon }}" aria-hidden="true"></span></a>
         {{ else if .Site.Params.Gitment }}
 	<a role="button" aria-label="Go to comments" title="Go to comments" class="to-comment" href="#gitment-container"><span class="{{ $commentIcon }}" aria-hidden="true"></span></a>

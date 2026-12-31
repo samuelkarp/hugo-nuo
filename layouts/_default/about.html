@@ -11,7 +11,7 @@
     <article class="post-content">{{ .Content }}</article>
     {{ if ne .Params.comments false }}
       {{ if .Site.Params.Gitment }}{{ partial "gitment.html" . }}
-      {{ else if .Site.DisqusShortname }}{{ template "_internal/disqus.html" . }}
+      {{ else if .Site.Config.Services.Disqus.Shortname }}{{ template "_internal/disqus.html" . }}
       {{ else }}{{ end }}
     {{ end }}
   </section>

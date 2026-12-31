@@ -9,21 +9,21 @@
 {{- $icon192 := "icons/icon-192x192.png" -}}
 {{- $bg := resources.Get (.Site.Params.bg | default "images/grey-prism.svg") -}}
 {{- $avatar := resources.Get (.Site.Params.avatar | default "images/avatar.png") -}}
-{{- $style := resources.Get "styles/main.scss" | resources.ExecuteAsTemplate "styles/main-rendered.scss" . | resources.ToCSS | resources.Minify -}}
-{{- $customStyle := resources.Get (.Site.Params.customStyle | default "styles/custom.scss") | resources.ToCSS | resources.Minify -}}
+{{- $style := resources.Get "styles/main.scss" | resources.ExecuteAsTemplate "styles/main-rendered.scss" . | css.Sass | resources.Minify -}}
+{{- $customStyle := resources.Get (.Site.Params.customStyle | default "styles/custom.scss") | css.Sass | resources.Minify -}}
 {{- $lobster := resources.Get "fonts/lobster-v20.woff2" | fingerprint -}}
   <!-- DNS Prefetch -->
   {{ if not .Site.Params.fontAwesome }}
   <link href="//at.alicdn.com" rel="dns-prefetch">
   {{ end }}
-  {{ with .Site.DisqusShortname }}<link href="///disqus.com" rel="dns-prefetch">{{ end }}
-  {{ with .Site.DisqusShortname }}<link href="//c.disquscdn.com" rel="dns-prefetch">{{ end }}
+  {{ with .Site.Config.Services.Disqus.Shortname }}<link href="///disqus.com" rel="dns-prefetch">{{ end }}
+  {{ with .Site.Config.Services.Disqus.Shortname }}<link href="//c.disquscdn.com" rel="dns-prefetch">{{ end }}
   {{ with .Site.Params.Gitment }}<link href="//imsun.github.io" rel="dns-prefetch">{{ end }}
-  {{ with .Site.GoogleAnalytics }}<link href="//www.google-analytics.com" rel="dns-prefetch">{{ end }}
+  {{ with .Site.Config.Services.GoogleAnalytics.ID }}<link href="//www.google-analytics.com" rel="dns-prefetch">{{ end }}
   {{ with .Site.Params.baidutongji }}<link href="//hm.baidu.com" rel="dns-prefetch">{{ end }}
 
 <!-- Google Analytics -->
-{{ if .Site.GoogleAnalytics }}
+{{ if .Site.Config.Services.GoogleAnalytics.ID }}
 {{ template "_internal/google_analytics.html" . }}
 {{ end }}
 
